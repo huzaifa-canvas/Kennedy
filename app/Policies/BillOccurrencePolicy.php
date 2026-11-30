@@ -9,11 +9,11 @@ class BillOccurrencePolicy
 {
     public function view(User $user, BillOccurrence $occurrence): bool
     {
-        return $occurrence->user_id === $user->id;
+        return (int) $occurrence->user_id === (int) $user->id;
     }
 
     public function update(User $user, BillOccurrence $occurrence): bool
     {
-        return $occurrence->user_id === $user->id;
+        return (int) $occurrence->user_id === (int) $user->id;
     }
 }

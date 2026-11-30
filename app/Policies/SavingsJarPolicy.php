@@ -9,16 +9,16 @@ class SavingsJarPolicy
 {
     public function view(User $user, SavingsJar $jar): bool
     {
-        return $jar->user_id === $user->id;
+        return (int) $jar->user_id === (int) $user->id;
     }
 
     public function update(User $user, SavingsJar $jar): bool
     {
-        return $jar->user_id === $user->id;
+        return (int) $jar->user_id === (int) $user->id;
     }
 
     public function delete(User $user, SavingsJar $jar): bool
     {
-        return $jar->user_id === $user->id;
+        return (int) $jar->user_id === (int) $user->id;
     }
 }

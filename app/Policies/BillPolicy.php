@@ -9,16 +9,16 @@ class BillPolicy
 {
     public function view(User $user, Bill $bill): bool
     {
-        return $bill->user_id === $user->id;
+        return (int) $bill->user_id === (int) $user->id;
     }
 
     public function update(User $user, Bill $bill): bool
     {
-        return $bill->user_id === $user->id;
+        return (int) $bill->user_id === (int) $user->id;
     }
 
     public function delete(User $user, Bill $bill): bool
     {
-        return $bill->user_id === $user->id;
+        return (int) $bill->user_id === (int) $user->id;
     }
 }
