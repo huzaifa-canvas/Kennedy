@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BillController;
 use App\Http\Controllers\Api\V1\BillOccurrenceController;
 use App\Http\Controllers\Api\V1\CalendarController;
+use App\Http\Controllers\Api\V1\CountController;
 use App\Http\Controllers\Api\V1\DashboardController;
 use App\Http\Controllers\Api\V1\DeviceController;
 use App\Http\Controllers\Api\V1\IncomeSourceController;
@@ -93,6 +94,9 @@ Route::prefix('v1')->group(function () {
 
         // ── Dashboard (screen 08) ────────────────────────
         Route::get('dashboard', [DashboardController::class, 'index']);
+
+        // ── Created items: income sources, bills, savings jars ──
+        Route::get('counts', [CountController::class, 'index']);
 
         // ── Bills (screens 10-11) ────────────────────────
         Route::get('bills/summary', [BillController::class, 'summary']);

@@ -171,6 +171,28 @@ so every later calculation reads from one place.
 - `overview` — `monthly_income`, `remaining_balance`, `monthly_bills`
 - `unread_notifications`, `onboarding_completed`
 
+## Counts
+
+`GET /counts` returns how many income sources, bills and savings jars the user
+has created, each as `total`, `active` and `inactive` (`total = active + inactive`).
+
+| Key | Active | Inactive |
+|---|---|---|
+| `income_sources` | `is_active` | paused (deleted ones are not counted) |
+| `bills` | `is_active` | inactive bills |
+| `savings_jars` | not archived | archived jars |
+
+```json
+{
+  "status": true,
+  "data": {
+    "income_sources": { "total": 2, "active": 2, "inactive": 0 },
+    "bills": { "total": 6, "active": 5, "inactive": 1 },
+    "savings_jars": { "total": 1, "active": 1, "inactive": 0 }
+  }
+}
+```
+
 ## Profile, settings, account — screens 19, 20
 
 | Method | Endpoint | Notes |
